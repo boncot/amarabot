@@ -9,7 +9,6 @@
 ╚══════════════════════════════════════════════════════════════════╝
 """
 
-import requests, time, threading
 import requests
 import time
 import threading
@@ -17,17 +16,18 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
 
+# Telegram Bot
 try:
     import telebot
 except ImportError:
     print("Install dulu: pip install pyTelegramBotAPI requests python-dotenv")
     exit()
 
-# Load token dari .env
+# Load Token dari .env
 from dotenv import load_dotenv
 import os
 
-load_dotenv()                    # Memuat file .env
+load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 if not BOT_TOKEN:
