@@ -10,6 +10,9 @@
 """
 
 import requests, time, threading
+import requests
+import time
+import threading
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
@@ -17,17 +20,23 @@ from threading import Lock
 try:
     import telebot
 except ImportError:
-    print("Install dulu: pip install pyTelegramBotAPI requests")
+    print("Install dulu: pip install pyTelegramBotAPI requests python-dotenv")
     exit()
 
-# ══════════════════════════════════════════════════════════════════
-# ⚙️  KONFIGURASI
-# ══════════════════════════════════════════════════════════════════
+# Load token dari .env
+from dotenv import load_dotenv
+import os
 
-BOT_TOKEN = "8918384207:AAGa5YzgfOhLozKdkrBfuU93ZUm3BrXjnys"
-CHAT_ID   = "851158631"
-SOLSCAN_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjcmVhdGVkQXQiOjE3NDk5ODc3ODIzNTMsImVtYWlsIjoiaGRhbmkwNzBAZ21haWwuY29tIiwiYWN0aW9uIjoidG9rZW4tYXBpIiwiYXBpVmVyc2lvbiI6InYyIiwiaWF0IjoxNzQ5OTg3NzgyfQ.mSlfsjGV6YShw1_Jpf5gNbIWficEOCWcWpfvmabrdek"
+load_dotenv()                    # Memuat file .env
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
+if not BOT_TOKEN:
+    raise ValueError("❌ BOT_TOKEN tidak ditemukan di file .env!")
+
+# Inisialisasi Bot
+bot = telebot.TeleBot(BOT_TOKEN)
+
+print("✅ Bot berhasil dijalankan dengan token dari .env")
 SEND_INTERVAL = 180
 CHAINS        = ["solana"]
 
